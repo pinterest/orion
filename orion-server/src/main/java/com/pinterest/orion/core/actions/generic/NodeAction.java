@@ -30,8 +30,8 @@ public abstract class NodeAction extends Action {
 
   public static final String POSTHEALTHCHECK_INTERVAL = "postHealthcheckInterval";
   public static final String RECOVERY_TIMEOUT = "recoveryTimeout";
-  private static final int DEFAULT_RECOVERY_TIMEOUT_MS = 1800_000; // 30 minutes
-  private static final int DEFAULT_HEALTHCHECK_INTERVAL_MS = 10_000; // 10 seconds
+  protected static final int DEFAULT_RECOVERY_TIMEOUT_MS = 1800_000; // 30 minutes
+  protected static final int DEFAULT_HEALTHCHECK_INTERVAL_MS = 10_000; // 10 seconds
 
   enum MaintenancePolicy {
     NONE,

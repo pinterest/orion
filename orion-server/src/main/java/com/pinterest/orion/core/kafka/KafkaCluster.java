@@ -119,13 +119,22 @@ public class KafkaCluster extends Cluster {
 
   public boolean brokerHealthy(String brokerId) {
     try {
-      return getURPFromClusters().values().stream().flatMap(ktd -> ktd.getPartitions().stream())
-          .filter(ktpi -> ktpi.getReplicas().stream().anyMatch(n -> n.idString().equals(brokerId)))
-          .allMatch(ktpi -> ktpi.getIsrs().stream().anyMatch(n -> n.idString().equals(brokerId)));
+      return brokerOutOfSyncPartitionCount(brokerId) == 0;
     } catch (Exception e) {
       logger().log(Level.SEVERE, "Failed to fetch broker URP status", e);
       return false;
     }
+  }
+
+  /**
+   * @return the number of partitions that have {@code brokerId} as a replica but not in their ISR
+   */
+  public int brokerOutOfSyncPartitionCount(String brokerId) throws InterruptedException,
+                                                                   ExecutionException, TimeoutException {
+    return (int) getURPFromClusters().values().stream().flatMap(ktd -> ktd.getPartitions().stream())
+        .filter(ktpi -> ktpi.getReplicas().stream().anyMatch(n -> n.idString().equals(brokerId)))
+        .filter(ktpi -> ktpi.getIsrs().stream().noneMatch(n -> n.idString().equals(brokerId)))
+        .count();
   }
 
   @JsonIgnore

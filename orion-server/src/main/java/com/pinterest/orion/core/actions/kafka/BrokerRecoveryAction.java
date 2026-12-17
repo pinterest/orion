@@ -185,6 +185,7 @@ public class BrokerRecoveryAction extends NodeAction {
     boolean restartSuccess = false;
     Action restartAction = new KafkaBrokerActions.KafkaBrokerRestartAction();
     restartAction.copyAttributeFrom(this, OrionConstants.NODE_ID);
+    restartAction.setAttribute(KafkaBrokerActions.KafkaBrokerRestartAction.ATTR_WAIT_FOR_CATCH_UP_KEY, true);
     logger.info("Trying to restart Kafka service on node " + nodeId + " before replacement...");
     this.getChildren().add(restartAction);
     try {
