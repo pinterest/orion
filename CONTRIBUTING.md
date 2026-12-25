@@ -31,7 +31,7 @@ we can help you out:
 - Version of the project you're using.
 - Code (or even better whole projects) which reproduce the issue.
 - Steps which reproduce the issue.
-- Screenshots, GIFs or videos (if relevent).
+- Screenshots, GIFs or videos (if relevant).
 - Stack traces for crashes.
 - Any logs produced.
 

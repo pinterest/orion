@@ -105,7 +105,7 @@ Each Attribute contains the last update timestamp (ms) and the names of Sensors 
  
 
 #### Operator
-An Operator is the plugable part of Orion's Automation Engine and allows expression of logic to trigger automated tasks. An Operator is fed the current Cluster State (updated by the last run of Sensors) and allows it to analyze this state to decide if an Action should be taken. Orion keeps the constraints on Operators abstract so as to not limit the type and sophistication of automation that can be implemented.
+An Operator is the pluggable part of Orion's Automation Engine and allows expression of logic to trigger automated tasks. An Operator is fed the current Cluster State (updated by the last run of Sensors) and allows it to analyze this state to decide if an Action should be taken. Orion keeps the constraints on Operators abstract so as to not limit the type and sophistication of automation that can be implemented.
 
 Operators are run in a continuous loop with configurable frequency similar to Sensors.
 

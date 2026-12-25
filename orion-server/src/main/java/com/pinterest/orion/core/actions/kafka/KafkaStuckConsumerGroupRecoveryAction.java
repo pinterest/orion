@@ -122,9 +122,9 @@ public class KafkaStuckConsumerGroupRecoveryAction extends Action {
       Set<String> stuckGroupIds = checkIfGroupsAreUnstuck(cluster, groupIds);
 
       if (!stuckGroupIds.isEmpty()) {
-        getResult().appendOut("Failed to stablize the consumer group to steady state after " + stableTimeoutSeconds + " seconds, restoring leader swap");
+        getResult().appendOut("Failed to stabilize the consumer group to steady state after " + stableTimeoutSeconds + " seconds, restoring leader swap");
         getEngine().alert(
-            AlertLevel.MEDIUM, new AlertMessage("Failed to stablize the " + clusterId + " consumer group(s) " + stuckGroupIds + " after " + stableTimeoutSeconds + " seconds",
+            AlertLevel.MEDIUM, new AlertMessage("Failed to stabilize the " + clusterId + " consumer group(s) " + stuckGroupIds + " after " + stableTimeoutSeconds + " seconds",
             "Restoring leader swap on __consumer_offsets back to previous assignment, please check the cluster for any degradation.",
             "orion"));
       }
@@ -142,7 +142,7 @@ public class KafkaStuckConsumerGroupRecoveryAction extends Action {
       if (stuckGroupIds.isEmpty()) {
         markSucceeded();
       } else {
-        markFailed("Consumer are still be in a stuck state after swapping leaders back. Please check the cluster/application");
+        markFailed("Consumers are still in a stuck state after swapping leaders back. Please check the cluster/application");
       }
       return;
     } finally {
@@ -170,7 +170,7 @@ public class KafkaStuckConsumerGroupRecoveryAction extends Action {
           return ret;
         }
       } else {
-        logger().warning("Missing cluster attribute" + KafkaStuckConsumerGroupSensor.ATTR_STUCK_CONSUMER_GROUPS_ID_KEY);
+        logger().warning("Missing cluster attribute " + KafkaStuckConsumerGroupSensor.ATTR_STUCK_CONSUMER_GROUPS_ID_KEY);
         getResult().appendOut("Missing cluster attribute " + KafkaStuckConsumerGroupSensor.ATTR_STUCK_CONSUMER_GROUPS_ID_KEY);
       }
       Thread.sleep(10_000);

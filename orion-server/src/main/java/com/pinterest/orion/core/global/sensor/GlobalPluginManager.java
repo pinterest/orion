@@ -42,7 +42,7 @@ public class GlobalPluginManager implements Managed {
         GlobalSensor sensor = asSubclass.newInstance();
         sensor.initialize(pluginConfig.getConfiguration());
         MAP.put(sensor.getName(), sensor);
-        logger.info("Initialzing plugin:" + sensor.getName());
+        logger.info("Initializing plugin:" + sensor.getName());
       }
     } catch (Exception e) {
       logger.log(Level.SEVERE, "Failed to initialize plugin", e);
