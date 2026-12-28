@@ -43,7 +43,7 @@ Capacity_B120_P120_0: Capacity brokerset, 120 brokers, 120 partitions, 0 index (
 ### Stride
 Stride starts with 0 and goes up in increments of 1. The next stride number is usually 1+ the last topic stride on a given brokerset. 
 
-Stride allows offseting assignments so when a given broker goes down there isn't a leader spike on the next broker with ideal balancer.
+Stride allows offsetting assignments so when a given broker goes down there isn't a leader spike on the next broker with ideal balancer.
 
 ### Configuration (custom configuration)
 Other configuration can be specified, please refer to Apache Kafka's Topic Configuration Section

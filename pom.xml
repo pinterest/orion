@@ -7,7 +7,7 @@
 	<version>0.0.47</version>
 	<name>orion</name>
 	<packaging>pom</packaging>
-	<description>Orion is a generalized plugable management and automation platform for stateful distributed systems</description>
+	<description>Orion is a generalized pluggable management and automation platform for stateful distributed systems</description>
 	<properties>
 		<guava.version>29.0-jre</guava.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -323,7 +323,7 @@ public class ReplaceEC2InstanceAction extends NodeAction {
                   + ", attempting to fallback to " + fallback + " instead");
           runInstancesRequest = runInstancesRequest.toBuilder().instanceType(fallback).build();
           runInstancesResponse = checkForFallback(ec2Client, runInstancesRequest);
-          // break if succesfull
+          // break if successful
           if (runInstancesResponse != null) {
             break;
           }

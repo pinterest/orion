@@ -217,7 +217,7 @@ public class BrokerRecoveryAction extends NodeAction {
         logger.warning("Service is not stable on the node " + nodeId + ", replacing broker");
       } else {
         this.getResult()
-            .appendOut("Service on the node has stablilized. Skipping replacement");
+            .appendOut("Service on the node has stabilized. Skipping replacement");
         logger.info("Service on the node has stabilized. Skipping replacement");
         return true;
       }

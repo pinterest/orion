@@ -179,7 +179,7 @@ public class BrokersetTopicOperator extends KafkaOperator {
 
       if (idealPartitionCount > actualPartitionCount) {
         // expansion
-        // reject expasion if topic has compact in cleanup policy
+        // reject expansion if topic has compact in cleanup policy
         if (topicAssignment.getConfig() != null &&
                 topicAssignment.getConfig().containsKey("cleanup.policy")) {
           List<String> policy = Arrays.asList(topicAssignment.getConfig().get("cleanup.policy").split(","));

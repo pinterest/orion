@@ -275,7 +275,7 @@ public class OrionServer extends Application<OrionConf> {
     environment.jersey().register(new NodeRegistrationApi(mgr)); // TODO: this should be removed in
                                                                  // the future and the admin api
                                                                  // should be the endpoint for
-                                                                 // registeration
+                                                                 // registration
     environment.jersey().register(new AmiApi(mgr));
     if (configuration.getCustomApiFactoryClasses() != null) {
       for (String factoryClass : configuration.getCustomApiFactoryClasses()) {
